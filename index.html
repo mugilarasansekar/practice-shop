@@ -13,7 +13,22 @@
 </head>
 <body>
   <h1>Practice Shop</h1>
-  <p>Blue Mug - ₹299</p>
-  <button id="add-to-cart">Add to cart</button>
+  <p>Blue Mug - ₹299 <button id="add-to-cart">Add Blue Mug</button></p>
+  <p>T-Shirt - ₹499 <button id="add-to-cart-tshirt">Add T-Shirt</button></p>
+  <button id="begin-checkout" hidden>Checkout</button>
+  <button id="purchase" hidden>Place order (practice only)</button>
+  <p id="message"></p>
+  
+  <script>
+    const checkout = document.getElementById('begin-checkout');
+    const purchase = document.getElementById('purchase');
+    document.querySelectorAll('[id^="add-to-cart"]').forEach(function (button) {
+      button.addEventListener('click', function () { checkout.hidden = false; });
+    });
+    checkout.addEventListener('click', function () { purchase.hidden = false; });
+    purchase.addEventListener('click', function () {
+      document.getElementById('message').textContent = 'Order placed!';
+    });
+  </script>
 </body>
 </html>
