@@ -1,0 +1,21 @@
+name: Shop bot
+on:
+  workflow_dispatch:
+    inputs:
+      visits:
+        description: Number of visits
+        default: "5"
+jobs:
+  browse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python bot.py
+        env:
+          VISITS: ${{ inputs.visits }}
